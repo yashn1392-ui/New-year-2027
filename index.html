@@ -903,10 +903,9 @@
               const bgSong = new Audio('song.mp3');
         bgSong.loop = true;
         bgSong.volume = 0.75;
-        els.openSurpriseBtn.addEventListener('click', () => { bgSong.play().catch(()=>{}); showSurpriseView(); });
-        els.replayBtn.addEventListener('click', () => {
-      bgSong.currentTime = 0; bgSong.play().catch(()=>{}); showSurpriseView();
-      });
+        els.openSurpriseBtn.addEventListener('click', function() { bgSong.play(); showSurpriseView(); });
+      els.replayBtn.addEventListener('click', function() { bgSong.currentTime = 0; bgSong.play(); showSurpriseView(); });
+      
       els.shareSurpriseBtn.addEventListener('click', async () => 
         const url = buildShareUrl(state.data);
         if (navigator.share) {
