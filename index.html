@@ -926,6 +926,20 @@
       updateCharCount();
       updateSoundButton();
       applyTheme('love');
+              const urlParams = new URLSearchParams(window.location.search);
+        const sParam = urlParams.get('s');
+        if (sParam) {
+          try {
+            let b64 = decodeURIComponent(sParam).replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const parsed = JSON.parse(decodeURIComponent(escape(atob(b64))));
+            if (parsed && (parsed.to || parsed.msg)) {
+              state.data = { ...DEFAULT_DATA, ...parsed };
+              showIntroView(state.data);
+            }
+          } catch (e) {}
+        }
+
     })();
   </script>
 </body>
