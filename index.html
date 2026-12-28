@@ -900,9 +900,12 @@
         window.open('https://wa.me/?text=' + encodeURIComponent(`I made a personalised New Year 2027 surprise for you, ${state.data.to} ✨\n${els.shareLink.value}`), '_blank', 'noopener,noreferrer');
       });
       els.openFromShareBtn.addEventListener('click', () => showIntroView(state.data));
-      els.openSurpriseBtn.addEventListener('click', () => { audioManager.start(); showSurpriseView(); });
-      els.replayBtn.addEventListener('click', () => { audioManager.start(); showSurpriseView(); });
-      els.shareSurpriseBtn.addEventListener('click', async () => {
+              const bgSong = new Audio('song.mp3');
+        bgSong.loop = true;
+        bgSong.volume = 0.75;
+        els.openSurpriseBtn.addEventListener('click', () => { bgSong.play().catch(()=>{}); showSurpriseView(); });
+        els.replayBtn.addEventListener('click', () => { bgSong.currentTime = 0; bgSong.play().catch(()=>{}); showSurpriseView(); });
+      els.shareSurpriseBtn.addEventListener('click', async () => 
         const url = buildShareUrl(state.data);
         if (navigator.share) {
           try { await navigator.share({ title: 'Personalised New Year 2027 Surprise', text: `A special New Year 2027 wish for ${state.data.to} ✨`, url }); return; }
@@ -913,7 +916,7 @@
       els.createOwnBtn.addEventListener('click', () => switchView('creator'));
       els.soundBtn.addEventListener('click', () => {
         state.soundEnabled = !state.soundEnabled;
-        audioManager.setMuted(!state.soundEnabled);
+        bgSong.muted = !state.soundEnabled;
         updateSoundButton();
         showToast(state.soundEnabled ? 'Sound on' : 'Sound muted');
       });
