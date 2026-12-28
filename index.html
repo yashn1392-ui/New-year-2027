@@ -904,7 +904,9 @@
         bgSong.loop = true;
         bgSong.volume = 0.75;
         els.openSurpriseBtn.addEventListener('click', () => { bgSong.play().catch(()=>{}); showSurpriseView(); });
-        els.replayBtn.addEventListener('click', () => { bgSong.currentTime = 0; bgSong.play().catch(()=>{}); showSurpriseView(); });
+        els.replayBtn.addEventListener('click', () => {
+      bgSong.currentTime = 0; bgSong.play().catch(()=>{}); showSurpriseView();
+      });
       els.shareSurpriseBtn.addEventListener('click', async () => 
         const url = buildShareUrl(state.data);
         if (navigator.share) {
