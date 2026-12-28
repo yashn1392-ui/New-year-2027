@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Personalised New Year 2027 Surprise | Made by Yash</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0607'/%3E%3Cpath d='M32 10l5.2 16.8L54 32l-16.8 5.2L32 54l-5.2-16.8L10 32l16.8-5.2z' fill='%23f3a69b'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-dark: #0b0607;
+      --bg-glow-1: rgba(243, 166, 155, 0.14);
+      --bg-glow-2: rgba(243, 198, 105, 0.08);
+      --card-bg: rgba(22, 11, 14, 0.88);
+      --card-highlight: rgba(255, 224, 214, 0.12);
+      --accent: #f3a69b;
+      --accent-gold: #f4c868;
+      --accent-glow: rgba(243, 166, 155, 0.42);
+      --border-color: rgba(243, 166, 155, 0.28);
+      --text-main: #ffffff;
+      --text-muted: #b8aba6;
+      --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body.theme-gold {
+      --bg-dark: #0a0806;
+      --bg-glow-1: rgba(244, 200, 104, 0.15);
+      --bg-glow-2: rgba(196, 138, 44, 0.08);
+      --card-bg: rgba(24, 19, 13, 0.9);
+      --card-highlight: rgba(255, 236, 190, 0.13);
+      --accent: #f4c868;
+      --accent-glow: rgba(244, 200, 104, 0.45);
+      --border-color: rgba(244, 200, 104, 0.3);
+    }
+
+    body.theme-midnight {
+      --bg-dark: #060914;
+      --bg-glow-1: rgba(124, 179, 255, 0.15);
+      --bg-glow-2: rgba(74, 128, 224, 0.08);
+      --card-bg: rgba(13, 20, 42, 0.9);
+      --card-highlight: rgba(186, 216, 255, 0.13);
+      --accent: #7cb3ff;
+      --accent-glow: rgba(124, 179, 255, 0.45);
+      --border-color: rgba(124, 179, 255, 0.3);
+    }
+
+    body.theme-celebration {
+      --bg-dark: #110612;
+      --bg-glow-1: rgba(255, 119, 200, 0.15);
+      --bg-glow-2: rgba(244, 200, 104, 0.09);
+      --card-bg: rgba(30, 12, 33, 0.9);
+      --card-highlight: rgba(255, 196, 232, 0.13);
+      --accent: #ff77c8;
+      --accent-glow: rgba(255, 119, 200, 0.45);
+      --border-color: rgba(255, 119, 200, 0.3);
+    }
+
+    body.theme-love {
+      --bg-dark: #0b0607;
+      --bg-glow-1: rgba(243, 166, 155, 0.15);
+      --bg-glow-2: rgba(244, 198, 122, 0.08);
+      --card-bg: rgba(26, 13, 16, 0.88);
+      --card-highlight: rgba(252, 216, 208, 0.12);
+      --accent: #f3a69b;
+      --accent-glow: rgba(243, 166, 155, 0.45);
+      --border-color: rgba(243, 166, 155, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse 72% 52% at 50% 0%, var(--bg-glow-1), transparent 72%),
+        radial-gradient(ellipse 60% 44% at 85% 98%, var(--bg-glow-2), transparent 68%),
+        radial-gradient(ellipse 52% 40% at 15% 84%, var(--bg-glow-2), transparent 64%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.65s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    canvas#bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .ambient-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.56) 100%); }
+    .container { position: relative; z-index: 2; width: 100%; max-width: 440px; padding: 26px 16px 32px; }
+
+    .sound-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 50;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .sound-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .sound-btn.is-visible { display: flex; }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .view { display: none; }
+    .view.is-active { display: block; animation: viewFade 0.5s ease forwards; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .creator-badge-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(244, 200, 104, 0.08);
+      border: 1px solid rgba(244, 200, 104, 0.36);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 22px rgba(244, 200, 104, 0.16), inset 0 1px 0 rgba(255, 238, 194, 0.22);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #f0e6df;
+    }
+    .creator-badge-name {
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff0b8 0%, #f4c868 52%, #d4962c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .header-text { text-align: center; font-size: 1.02rem; line-height: 1.5; color: #f0e8e4; margin-bottom: 20px; font-weight: 500; padding: 0 4px; }
+    .form-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 22px 18px; backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 var(--card-highlight), 0 20px 52px rgba(0, 0, 0, 0.68); }
+    .field-group { margin-bottom: 15px; }
+    label { display: block; font-size: 0.85rem; color: #e6dbd6; margin-bottom: 7px; font-weight: 500; }
+    input[type="text"], textarea { width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 12px 14px; color: #fff; font-family: var(--font-body); font-size: 0.92rem; outline: none; transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease; }
+    input::placeholder, textarea::placeholder { color: rgba(184, 171, 166, 0.6); }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 18px var(--accent-glow);
+    }
+    textarea { resize: none; height: 92px; line-height: 1.48; }
+    .char-count { text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .char-count.is-near-limit { color: var(--accent); }
+
+    .presets { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .preset-pill { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 10px 13px; font-family: var(--font-body); font-size: 0.82rem; color: #dfd6d1; text-align: left; cursor: pointer; transition: all 0.2s ease; line-height: 1.42; }
+    .preset-pill:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.08); }
+    .preset-pill.is-selected { border-color: var(--accent); background: rgba(255, 255, 255, 0.09); color: #fff; }
+
+    .theme-section-label { font-size: 0.85rem; color: #e6dbd6; margin-bottom: 10px; font-weight: 500; }
+    .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .theme-card { background: rgba(255, 255, 255, 0.03); border: 1.5px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 12px; cursor: pointer; text-align: left; font-family: var(--font-body); color: inherit; transition: all 0.25s ease; display: flex; align-items: center; gap: 9px; }
+    .theme-card.active { border-color: var(--accent); background: rgba(255, 255, 255, 0.08); box-shadow: 0 0 18px var(--accent-glow); }
+    .theme-icon { width: 24px; height: 24px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; }
+    .theme-meta { min-width: 0; }
+    .theme-title { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.45px; color: var(--accent); margin-bottom: 2px; line-height: 1.25; }
+    .theme-sub { font-size: 0.71rem; color: var(--text-muted); line-height: 1.25; }
+
+    .inline-error { display: none; font-size: 0.8rem; color: #ff9f9f; text-align: center; margin-bottom: 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 95, 95, 0.11); border: 1px solid rgba(255, 110, 110, 0.28); }
+    .inline-error.is-visible { display: block; }
+
+    .primary-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #f8d882, #e5b145 50%, #c88e25);
+      color: #161005;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.94rem;
+      letter-spacing: 0.65px;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(244, 200, 104, 0.35), inset 0 1px 0 rgba(255, 248, 220, 0.55);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.28s ease;
+    }
+    .primary-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 20%, rgba(255, 255, 255, 0.42) 48%, rgba(255, 248, 214, 0.25) 54%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .primary-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 8px 34px rgba(244, 200, 104, 0.55), 0 0 22px rgba(243, 166, 155, 0.22), inset 0 1px 0 rgba(255, 250, 228, 0.7);
+      transform: translateY(-1px);
+    }
+    .primary-btn:hover::after { transform: translateX(120%); }
+    .primary-btn:active { transform: scale(0.98); box-shadow: 0 4px 18px rgba(244, 200, 104, 0.42); }
+
+    #shareBox { display: none; margin-top: 16px; padding: 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.55); border: 1px solid var(--accent); text-align: center; }
+    #shareBox.is-visible { display: block; animation: viewFade 0.35s ease forwards; }
+    .share-title { font-size: 0.84rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .share-link-input { width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 10px 12px; font-family: var(--font-body); font-size: 0.76rem; margin: 6px 0 12px; text-align: center; color: var(--accent); outline: none; }
+    .share-actions { display: flex; gap: 10px; margin-bottom: 10px; }
+    .btn-wa { flex: 1; background: #25d366; color: #062110; font-family: var(--font-body); font-weight: 600; border: none; padding: 11px; border-radius: 10px; cursor: pointer; font-size: 0.84rem; }
+    .btn-copy { flex: 1; background: rgba(255, 255, 255, 0.1); color: #fff; font-family: var(--font-body); font-weight: 500; border: 1px solid rgba(255, 255, 255, 0.2); padding: 11px; border-radius: 10px; cursor: pointer; font-size: 0.84rem; }
+    .btn-open-preview { width: 100%; background: rgba(255, 255, 255, 0.06); color: var(--accent); border: 1px solid var(--border-color); font-family: var(--font-body); font-weight: 600; font-size: 0.83rem; padding: 10px; border-radius: 10px; cursor: pointer; }
+
+    #introView { text-align: center; padding: 36px 12px; }
+    .intro-line1 { font-family: var(--font-display); font-size: clamp(1.14rem, 4.4vw, 1.4rem); font-weight: 600; letter-spacing: 2.2px; line-height: 1.6; color: #f6ebe6; opacity: 0; transform: translateY(12px); transition: all 1s ease; }
+    .intro-line2 { font-family: var(--font-body); font-size: 0.94rem; color: var(--text-muted); margin-top: 16px; opacity: 0; transform: translateY(10px); transition: all 1s ease; }
+    .intro-line2 strong { color: #fff; font-weight: 600; }
+    .open-btn { margin-top: 30px; padding: 15px 30px; border-radius: 999px; border: 1px solid var(--accent); background: linear-gradient(135deg, rgba(243, 166, 155, 0.24), rgba(244, 200, 104, 0.2)); color: #fff; font-family: var(--font-body); font-weight: 600; font-size: 0.92rem; letter-spacing: 1px; cursor: pointer; box-shadow: 0 0 28px var(--accent-glow); opacity: 0; transform: scale(0.92); transition: all 0.8s ease; }
+    .open-btn.is-pulsing { animation: softPulse 2.8s ease-in-out infinite; }
+    @keyframes softPulse { 0%, 100% { box-shadow: 0 0 24px var(--accent-glow); } 50% { box-shadow: 0 0 42px var(--accent-glow); } }
+    .sound-hint { margin-top: 12px; font-size: 0.76rem; color: var(--text-muted); opacity: 0; transition: opacity 0.8s ease; }
+    .show-anim { opacity: 1 !important; transform: translateY(0) scale(1) !important; }
+
+    #surpriseView { text-align: center; padding-top: max(54px, calc(env(safe-area-inset-top) + 46px)); }
+    .top-banner { font-family: var(--font-display); font-size: clamp(1.15rem, 4.5vw, 1.5rem); font-weight: 700; letter-spacing: 3px; line-height: 1.3; color: var(--accent); text-shadow: 0 0 20px var(--accent-glow); margin-bottom: 2px; padding: 0 40px; opacity: 0; transform: translateY(-6px); transition: opacity 1s ease, transform 1s ease; }
+    .year-stage { position: relative; width: 100%; height: 132px; margin: 0 auto 8px; }
+    #yearCanvas { position: absolute; inset: -38px -32px -18px -32px; width: calc(100% + 64px); height: calc(100% + 56px); display: block; pointer-events: none; }
+    .greeting-card { position: relative; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 26px 22px 24px; backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 var(--card-highlight), 0 20px 60px rgba(0, 0, 0, 0.76); opacity: 0; transform: translateY(18px); transition: all 0.9s ease; }
+    .fade-seq { opacity: 0; transform: translateY(10px); transition: all 0.85s ease; }
+    .dear-title { font-family: var(--font-display); font-size: clamp(1.22rem, 4.6vw, 1.42rem); font-weight: 700; color: var(--accent); letter-spacing: 1px; margin-bottom: 8px; word-break: break-word; }
+    .from-sub { font-family: var(--font-body); font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px; }
+    .from-sub strong { color: #ffffff; font-weight: 600; }
+    .wish-body { font-family: var(--font-body); font-size: 0.98rem; font-weight: 400; line-height: 1.72; color: #f7f2ef; margin-bottom: 22px; white-space: pre-wrap; word-break: break-word; }
+    .extraordinary-footer { font-family: var(--font-display); font-size: clamp(0.84rem, 3.4vw, 0.95rem); font-weight: 700; letter-spacing: 1.1px; color: var(--accent); line-height: 1.5; }
+    .bottom-actions { display: flex; gap: 12px; margin-top: 18px; opacity: 0; transform: translateY(8px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .outline-btn { flex: 1; min-height: 44px; padding: 11px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border-color); color: #ffffff; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; cursor: pointer; backdrop-filter: blur(8px); }
+    .outline-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--accent); }
+    .create-own-link { display: inline-block; margin-top: 14px; background: none; border: none; color: var(--accent-gold); font-family: var(--font-body); font-size: 0.86rem; font-weight: 500; cursor: pointer; padding: 6px 10px; opacity: 0; transform: translateY(6px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .create-own-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .toast { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translate(-50%, -14px); background: rgba(20, 12, 14, 0.94); border: 1px solid var(--accent); color: #fff; font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; padding: 10px 18px; border-radius: 999px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.28s ease, transform 0.28s ease; z-index: 60; white-space: nowrap; }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-height: 700px) and (min-width: 600px) { #surpriseView { padding-top: 26px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.15ms !important; } }
+  </style>
+</head>
+<body class="theme-love">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <button id="soundBtn" class="sound-btn" type="button" aria-label="Toggle sound" aria-pressed="true">
+    <svg id="soundIconOn" viewBox="0 0 24 24" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="soundIconOff" viewBox="0 0 24 24" style="display:none" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <main class="container">
+    <section id="creatorView" class="view is-active" aria-label="Create a personalised New Year 2027 surprise">
+      <div class="creator-badge-wrap">
+        <div class="creator-badge">Made with ✨ by <span class="creator-badge-name">Yash</span></div>
+      </div>
+      <h1 class="header-text">Create a personalised New Year surprise for someone special. One link, one beautiful memory.</h1>
+
+      <div class="form-card">
+        <form id="creatorForm" novalidate>
+          <div class="field-group">
+            <label for="toName">Recipient's name</label>
+            <input id="toName" type="text" maxlength="40" placeholder="Who is this surprise for?" autocomplete="off" />
+          </div>
+
+          <div class="field-group">
+            <label for="fromName">Your name</label>
+            <input id="fromName" type="text" maxlength="40" placeholder="Your name" autocomplete="off" />
+          </div>
+
+          <div class="field-group">
+            <label for="wishText">Your New Year message</label>
+            <textarea id="wishText" maxlength="300" placeholder="Write something from the heart..."></textarea>
+            <div id="charCount" class="char-count">0/300</div>
+          </div>
+
+          <div class="presets" role="group" aria-label="Quick message ideas">
+            <button type="button" class="preset-pill" data-preset="Wishing you happiness, success, and endless opportunities in 2027.">Wishing you happiness, success, and endless opportunities in 2027.</button>
+            <button type="button" class="preset-pill" data-preset="May this New Year bring you closer to all your dreams.">May this New Year bring you closer to all your dreams.</button>
+            <button type="button" class="preset-pill" data-preset="A new year, a new beginning, and beautiful memories waiting for you.">A new year, a new beginning, and beautiful memories waiting for you.</button>
+          </div>
+
+          <p class="theme-section-label">Choose a theme</p>
+          <div class="theme-grid" role="group" aria-label="Choose a theme">
+            <button type="button" class="theme-card" data-theme="gold" aria-pressed="false">
+              <span class="theme-icon" aria-hidden="true">✨</span>
+              <span class="theme-meta">
+                <div class="theme-title">GOLDEN DREAMS</div>
+                <div class="theme-sub">Luxury gold glow</div>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme="midnight" aria-pressed="false">
+              <span class="theme-icon" aria-hidden="true">🌙</span>
+              <span class="theme-meta">
+                <div class="theme-title">MIDNIGHT MAGIC</div>
+                <div class="theme-sub">Starry night sky</div>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme="celebration" aria-pressed="false">
+              <span class="theme-icon" aria-hidden="true">🎆</span>
+              <span class="theme-meta">
+                <div class="theme-title">CELEBRATION</div>
+                <div class="theme-sub">Fireworks &amp; festive</div>
+              </span>
+            </button>
+            <button type="button" class="theme-card active" data-theme="love" aria-pressed="true">
+              <span class="theme-icon" aria-hidden="true">❤️</span>
+              <span class="theme-meta">
+                <div class="theme-title">LOVE &amp; WARMTH</div>
+                <div class="theme-sub">Romantic golden</div>
+              </span>
+            </button>
+          </div>
+
+          <div id="formError" class="inline-error" role="alert"></div>
+
+          <button id="generateBtn" type="submit" class="primary-btn">CREATE MY SURPRISE ✨</button>
+        </form>
+
+        <div id="shareBox" aria-live="polite">
+          <p class="share-title">Your surprise link is ready ✨</p>
+          <input id="shareLink" class="share-link-input" type="text" readonly aria-label="Shareable surprise link" />
+          <div class="share-actions">
+            <button id="waBtn" type="button" class="btn-wa">WhatsApp</button>
+            <button id="copyBtn" type="button" class="btn-copy">Copy link</button>
+          </div>
+          <button id="openFromShareBtn" type="button" class="btn-open-preview">Open surprise preview ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+    <section id="introView" class="view" aria-label="Surprise curtain">
+      <p id="introLine1" class="intro-line1">SOMEONE HAS A SPECIAL WISH FOR YOU...</p>
+      <p id="introLine2" class="intro-line2">A New Year 2027 surprise from <strong id="introFrom">Yash</strong></p>
+      <button id="openSurpriseBtn" type="button" class="open-btn">OPEN YOUR SURPRISE ✨</button>
+      <p id="soundHint" class="sound-hint">Best experienced with sound on</p>
+    </section>
+
+    <section id="surpriseView" class="view" aria-label="New Year 2027 greeting">
+      <h1 id="topBanner" class="top-banner">HAPPY NEW YEAR</h1>
+      <div class="year-stage">
+        <canvas id="yearCanvas" aria-label="2027! shimmering stardust particles and heart skyshots"></canvas>
+      </div>
+
+      <article id="greetingCard" class="greeting-card">
+        <h2 id="dearTitle" class="dear-title fade-seq">Dear Friend,</h2>
+        <p id="fromSub" class="from-sub fade-seq">A special wish from <strong id="fromDisplay">Yash</strong></p>
+        <p id="wishBody" class="wish-body fade-seq"></p>
+        <p id="extraordinaryFooter" class="extraordinary-footer fade-seq">MAY YOUR 2027 BE EXTRAORDINARY! ✨</p>
+      </article>
+
+      <div id="bottomActions" class="bottom-actions">
+        <button id="replayBtn" type="button" class="outline-btn">↻ Replay</button>
+        <button id="shareSurpriseBtn" type="button" class="outline-btn">Share this surprise</button>
+      </div>
+
+      <button id="createOwnBtn" type="button" class="create-own-link">Create your own surprise ✨</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const THEMES = {
+        love: { bokeh: ['#f3a69b', '#f6c88a', '#ffd9cf', '#c96f6b'], dust: ['#f3a69b', '#f8cabf', '#f4c868', '#ffe4d6', '#ffffff'] },
+        gold: { bokeh: ['#f4c868', '#ffe4a8', '#c68d2e', '#f7d894'], dust: ['#f4c868', '#ffe7a6', '#ffd06b', '#fff5dc', '#ffffff'] },
+        midnight: { bokeh: ['#7cb3ff', '#b8d7ff', '#4b7cd4', '#dcecff'], dust: ['#7cb3ff', '#b9d6ff', '#d6e9ff', '#ffe8a8', '#ffffff'] },
+        celebration: { bokeh: ['#ff77c8', '#f4c868', '#ffa3da', '#ffe1a8'], dust: ['#ff77c8', '#ffc4e6', '#f4c868', '#ffe8ad', '#ffffff'] }
+      };
+
+      const DEFAULT_DATA = { to: 'Friend', from: 'Yash', msg: 'Wishing you happiness, success, and endless opportunities in 2027.', theme: 'love' };
+
+      const state = {
+        theme: 'love',
+        soundEnabled: true,
+        view: 'creator',
+        data: { ...DEFAULT_DATA },
+        reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        revealTimers: [],
+        skyshotTimer: null,
+        swirlStart: 0
+      };
+
+      const els = {
+        body: document.body,
+        bgCanvas: document.getElementById('bgCanvas'),
+        yearCanvas: document.getElementById('yearCanvas'),
+        bgMusic: document.getElementById('bgMusic'),
+        soundBtn: document.getElementById('soundBtn'),
+        soundIconOn: document.getElementById('soundIconOn'),
+        soundIconOff: document.getElementById('soundIconOff'),
+        creatorView: document.getElementById('creatorView'),
+        introView: document.getElementById('introView'),
+        surpriseView: document.getElementById('surpriseView'),
+        creatorForm: document.getElementById('creatorForm'),
+        toName: document.getElementById('toName'),
+        fromName: document.getElementById('fromName'),
+        wishText: document.getElementById('wishText'),
+        charCount: document.getElementById('charCount'),
+        formError: document.getElementById('formError'),
+        shareBox: document.getElementById('shareBox'),
+        shareLink: document.getElementById('shareLink'),
+        waBtn: document.getElementById('waBtn'),
+        copyBtn: document.getElementById('copyBtn'),
+        openFromShareBtn: document.getElementById('openFromShareBtn'),
+        introLine1: document.getElementById('introLine1'),
+        introLine2: document.getElementById('introLine2'),
+        introFrom: document.getElementById('introFrom'),
+        openSurpriseBtn: document.getElementById('openSurpriseBtn'),
+        soundHint: document.getElementById('soundHint'),
+        topBanner: document.getElementById('topBanner'),
+        greetingCard: document.getElementById('greetingCard'),
+        dearTitle: document.getElementById('dearTitle'),
+        fromSub: document.getElementById('fromSub'),
+        fromDisplay: document.getElementById('fromDisplay'),
+        wishBody: document.getElementById('wishBody'),
+        extraordinaryFooter: document.getElementById('extraordinaryFooter'),
+        bottomActions: document.getElementById('bottomActions'),
+        replayBtn: document.getElementById('replayBtn'),
+        shareSurpriseBtn: document.getElementById('shareSurpriseBtn'),
+        createOwnBtn: document.getElementById('createOwnBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('is-visible'), 2200);
+      }
+
+      function toTitleCase(name) { return name.trim().split(/\s+/).map((w) => w ? w.charAt(0).toUpperCase() + w.slice(1) : '').join(' '); }
+      function encodePayload(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      function buildShareUrl(data) {
+        const origin = window.location.origin;
+        const base = origin && origin.startsWith('http') ? origin + window.location.pathname : 'https://new-year-2027.example/';
+        return base + '?s=' + encodeURIComponent(encodePayload(data));
+      }
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return; }
+        const temp = document.createElement('textarea');
+        temp.value = text; temp.style.position = 'fixed'; temp.style.opacity = '0';
+        document.body.appendChild(temp); temp.select(); document.execCommand('copy'); document.body.removeChild(temp);
+      }
+
+      // AUDIO PLAYER (song.mp3 + graceful ambient fallback)
+      const audioManager = {
+        targetVolume: 0.6,
+        started: false,
+        usingFallback: false,
+        songFailed: false,
+        fadeTimer: null,
+        fallbackCtx: null,
+        fallbackMaster: null,
+        fallbackTimer: null,
+        chordIndex: 0,
+        init() {
+          if (!els.bgMusic) { this.songFailed = true; return; }
+          els.bgMusic.loop = true;
+          els.bgMusic.volume = 0;
+          els.bgMusic.addEventListener('error', () => {
+            this.songFailed = true;
+            if (this.started && !this.usingFallback) this.startFallback();
+          });
+        },
+        fadeInElement() {
+          if (!els.bgMusic) return;
+          clearInterval(this.fadeTimer);
+          els.bgMusic.volume = 0;
+          els.bgMusic.muted = !state.soundEnabled;
+          const stepMs = 60, steps = 1800 / stepMs;
+          let count = 0;
+          this.fadeTimer = setInterval(() => {
+            count++;
+            els.bgMusic.volume = Math.min(this.targetVolume, (count / steps) * this.targetVolume);
+            if (count >= steps) { els.bgMusic.volume = this.targetVolume; clearInterval(this.fadeTimer); this.fadeTimer = null; }
+          }, stepMs);
+        },
+        ensureFallbackContext() {
+          if (!this.fallbackCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.fallbackCtx = new AudioCtx();
+            this.fallbackMaster = this.fallbackCtx.createGain();
+            this.fallbackMaster.gain.value = state.soundEnabled ? 0.16 : 0;
+            this.fallbackMaster.connect(this.fallbackCtx.destination);
+          }
+          if (this.fallbackCtx.state === 'suspended') this.fallbackCtx.resume().catch(() => {});
+          return this.fallbackCtx;
+        },
+        playAmbientChord() {
+          if (!this.usingFallback || !state.soundEnabled) return;
+          const ctx = this.ensureFallbackContext();
+          if (!ctx || !this.fallbackMaster) return;
+          const progression = [
+            [261.63, 329.63, 392.00, 493.88, 587.33],
+            [220.00, 261.63, 329.63, 392.00, 493.88],
+            [174.61, 220.00, 261.63, 329.63, 392.00],
+            [196.00, 246.94, 293.66, 329.63, 392.00]
+          ];
+          const notes = progression[this.chordIndex % progression.length];
+          this.chordIndex++;
+          const now = ctx.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.22);
+            gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.18 : 0.085, now + idx * 0.22 + 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.22 + 3.2);
+            osc.connect(gain); gain.connect(this.fallbackMaster);
+            osc.start(now + idx * 0.22); osc.stop(now + idx * 0.22 + 3.3);
+          });
+        },
+        startFallback() {
+          if (this.usingFallback) { this.ensureFallbackContext(); return; }
+          this.usingFallback = true;
+          clearInterval(this.fadeTimer);
+          this.ensureFallbackContext();
+          this.playAmbientChord();
+          clearInterval(this.fallbackTimer);
+          this.fallbackTimer = setInterval(() => { if (!document.hidden && this.usingFallback) this.playAmbientChord(); }, 3600);
+        },
+        start() {
+          this.started = true;
+          if (this.usingFallback || this.songFailed || !els.bgMusic) { this.startFallback(); return; }
+          els.bgMusic.muted = !state.soundEnabled;
+          if (!els.bgMusic.paused) return;
+          els.bgMusic.volume = 0;
+          const p = els.bgMusic.play();
+          if (p && typeof p.then === 'function') p.then(() => this.fadeInElement()).catch(() => { this.songFailed = true; this.startFallback(); });
+          else this.fadeInElement();
+        },
+        setMuted(muted) {
+          if (els.bgMusic) els.bgMusic.muted = muted;
+          if (this.fallbackMaster && this.fallbackCtx) this.fallbackMaster.gain.setTargetAtTime(muted ? 0 : 0.16, this.fallbackCtx.currentTime, 0.06);
+          if (!muted && this.started) {
+            if (this.usingFallback) this.ensureFallbackContext();
+            else if (els.bgMusic && els.bgMusic.paused && !this.songFailed) this.start();
+          }
+        }
+      };
+      audioManager.init();
+
+      function updateSoundButton() {
+        els.soundBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+        els.soundIconOn.style.display = state.soundEnabled ? 'block' : 'none';
+        els.soundIconOff.style.display = state.soundEnabled ? 'none' : 'block';
+      }
+
+      const bgCtx = els.bgCanvas.getContext('2d');
+      let bgWidth = 0, bgHeight = 0, bokeh = [], dustSpecs = [];
+
+      function resizeBg() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bgWidth = window.innerWidth; bgHeight = window.innerHeight;
+        els.bgCanvas.width = Math.floor(bgWidth * dpr); els.bgCanvas.height = Math.floor(bgHeight * dpr);
+        els.bgCanvas.style.width = bgWidth + 'px'; els.bgCanvas.style.height = bgHeight + 'px';
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const palette = THEMES[state.theme].bokeh;
+        bokeh = Array.from({ length: Math.min(26, Math.max(14, Math.floor((bgWidth * bgHeight) / 36000))) }, () => ({
+          x: Math.random() * bgWidth, y: Math.random() * bgHeight, r: 18 + Math.random() * 44,
+          vy: -(0.08 + Math.random() * 0.16), vx: (Math.random() - 0.5) * 0.1,
+          phase: Math.random() * Math.PI * 2, color: palette[Math.floor(Math.random() * palette.length)], baseAlpha: 0.035 + Math.random() * 0.055
+        }));
+        dustSpecs = Array.from({ length: Math.min(95, Math.max(48, Math.floor((bgWidth * bgHeight) / 11000))) }, () => ({
+          x: Math.random() * bgWidth, y: Math.random() * bgHeight, r: 0.55 + Math.random() * 1.15,
+          vy: -(0.06 + Math.random() * 0.18), phase: Math.random() * Math.PI * 2, speed: 0.001 + Math.random() * 0.002, isAccent: Math.random() < 0.65
+        }));
+      }
+
+      let lastBgTs = performance.now();
+      function drawBg(ts) {
+        const dt = Math.min(2, (ts - lastBgTs) / 16.67); lastBgTs = ts;
+        const accent = getComputedStyle(els.body).getPropertyValue('--accent').trim() || '#f3a69b';
+        bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+        for (let i = 0; i < bokeh.length; i++) {
+          const b = bokeh[i];
+          if (!state.reducedMotion) {
+            b.y += b.vy * dt; b.x += b.vx * dt;
+            if (b.y < -b.r * 2) { b.y = bgHeight + b.r * 2; b.x = Math.random() * bgWidth; }
+          }
+          const grad = bgCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+          grad.addColorStop(0, b.color); grad.addColorStop(1, 'transparent');
+          bgCtx.globalAlpha = b.baseAlpha * (0.7 + 0.3 * Math.sin(ts * 0.0008 + b.phase));
+          bgCtx.fillStyle = grad; bgCtx.beginPath(); bgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); bgCtx.fill();
+        }
+        for (let i = 0; i < dustSpecs.length; i++) {
+          const s = dustSpecs[i];
+          if (!state.reducedMotion) { s.y += s.vy * dt; if (s.y < -4) { s.y = bgHeight + 4; s.x = Math.random() * bgWidth; } }
+          bgCtx.globalAlpha = 0.18 + 0.55 * (0.5 + 0.5 * Math.sin(ts * s.speed + s.phase));
+          bgCtx.fillStyle = s.isAccent ? accent : '#ffffff';
+          bgCtx.beginPath(); bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); bgCtx.fill();
+        }
+        bgCtx.globalAlpha = 1;
+        requestAnimationFrame(drawBg);
+      }
+
+      const yCtx = els.yearCanvas.getContext('2d');
+      let yearW = 472, yearH = 188, yearParticles = [], skyRockets = [], skySparks = [], yearRaf = null, lastYearTs = 0;
+
+      function buildYearParticles() {
+        const rect = els.yearCanvas.getBoundingClientRect();
+        yearW = Math.max(320, Math.floor(rect.width || 472));
+        yearH = Math.max(168, Math.floor(rect.height || 188));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        els.yearCanvas.width = Math.floor(yearW * dpr); els.yearCanvas.height = Math.floor(yearH * dpr);
+        yCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const off = document.createElement('canvas');
+        off.width = yearW; off.height = yearH;
+        const octx = off.getContext('2d');
+        const fontSize = Math.min(108, Math.max(70, Math.floor(yearW * 0.225)));
+        octx.fillStyle = '#ffffff'; octx.textAlign = 'center'; octx.textBaseline = 'middle';
+        octx.font = `700 ${fontSize}px Palatino, Georgia, "Times New Roman", serif`;
+        octx.fillText('2027!', yearW / 2, yearH / 2 + 8);
+
+        const data = octx.getImageData(0, 0, yearW, yearH).data;
+        const cx = yearW / 2, cy = yearH / 2 + 8;
+        const palette = THEMES[state.theme].dust;
+        const list = [];
+        for (let y = 0; y < yearH; y += 2) {
+          for (let x = 0; x < yearW; x += 2) {
+            if (data[(y * yearW + x) * 4 + 3] > 135) {
+              if (Math.random() > 0.62) continue;
+              const angle = Math.atan2(y - cy, x - cx);
+              const swirlAngle = angle + (Math.random() - 0.5) * 1.4 + 2.6;
+              const startRadius = state.reducedMotion ? 0 : 120 + Math.random() * 145;
+              list.push({
+                tx: x, ty: y,
+                sx: cx + Math.cos(swirlAngle) * startRadius,
+                sy: cy + Math.sin(swirlAngle) * startRadius * 0.58,
+                orbitDir: Math.random() < 0.5 ? 1 : -1,
+                delay: Math.random() * 480,
+                duration: 1150 + Math.random() * 750,
+                size: 0.65 + Math.random() * 0.68,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                phase: Math.random() * Math.PI * 2,
+                twinkleSpeed: 0.003 + Math.random() * 0.0045
+              });
+            }
+          }
+        }
+        yearParticles = list;
+        state.swirlStart = performance.now();
+      }
+
+      function spawnMiniSkyshot() {
+        if (state.reducedMotion || state.view !== 'surprise') return;
+        const heartPalette = ['#ff7aa2', '#ff4d6d', '#f4c868'];
+        const color = heartPalette[Math.floor(Math.random() * heartPalette.length)];
+        const targetX = yearW * (0.16 + Math.random() * 0.68);
+        const targetY = yearH * (0.22 + Math.random() * 0.34);
+        const startX = targetX + (Math.random() - 0.5) * 28;
+        const startY = yearH + 6;
+        const frames = 28 + Math.random() * 12;
+        skyRockets.push({ x: startX, y: startY, vx: (targetX - startX) / frames, vy: (targetY - startY) / frames, targetY, color, trail: [] });
+      }
+
+      function burstMiniSkyshot(x, y) {
+        const heartColors = ['#ff7aa2', '#ff4d6d', '#f4c868'];
+        const count = 64 + Math.floor(Math.random() * 17);
+        const scale = 0.088 + Math.random() * 0.042;
+        for (let i = 0; i < count; i++) {
+          const t = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.05;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+          skySparks.push({
+            x, y,
+            vx: hx * scale + (Math.random() - 0.5) * 0.24,
+            vy: hy * scale + (Math.random() - 0.5) * 0.24,
+            life: 1, decay: 0.011 + Math.random() * 0.009,
+            size: 0.85 + Math.random() * 0.95,
+            color, twinkle: Math.random() < 0.45, trail: []
+          });
+        }
+      }
+
+      function renderYearStage(ts) {
+        if (state.view !== 'surprise') { yearRaf = null; return; }
+        if (!lastYearTs) lastYearTs = ts;
+        const dt = Math.min(2, (ts - lastYearTs) / 16.67); lastYearTs = ts;
+        yCtx.clearRect(0, 0, yearW, yearH);
+
+        for (let i = skyRockets.length - 1; i >= 0; i--) {
+          const r = skyRockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 8) r.trail.shift();
+          r.x += r.vx * dt; r.y += r.vy * dt;
+          for (let t = 0; t < r.trail.length; t++) {
+            const p = r.trail[t];
+            yCtx.globalAlpha = (t / r.trail.length) * 0.58;
+            yCtx.fillStyle = r.color;
+            yCtx.beginPath(); yCtx.arc(p.x, p.y, 1.05 * (t / r.trail.length), 0, Math.PI * 2); yCtx.fill();
+          }
+          if (r.y <= r.targetY) { burstMiniSkyshot(r.x, r.y); skyRockets.splice(i, 1); }
+        }
+
+        for (let i = skySparks.length - 1; i >= 0; i--) {
+          const sp = skySparks[i];
+          sp.trail.push({ x: sp.x, y: sp.y });
+          if (sp.trail.length > 5) sp.trail.shift();
+          sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+          sp.vx *= Math.pow(0.956, dt); sp.vy = sp.vy * Math.pow(0.956, dt) + 0.026 * dt;
+          sp.life -= sp.decay * dt;
+          if (sp.life <= 0) { skySparks.splice(i, 1); continue; }
+          const baseAlpha = Math.max(0, sp.life * (sp.twinkle && Math.random() < 0.3 ? 0.4 : 1));
+          for (let t = 0; t < sp.trail.length; t++) {
+            const pt = sp.trail[t], ratio = (t + 1) / sp.trail.length;
+            yCtx.globalAlpha = baseAlpha * ratio * 0.34;
+            yCtx.fillStyle = sp.color;
+            yCtx.beginPath(); yCtx.arc(pt.x, pt.y, sp.size * ratio * 0.9, 0, Math.PI * 2); yCtx.fill();
+          }
+          yCtx.globalAlpha = baseAlpha * 0.22; yCtx.fillStyle = sp.color;
+          yCtx.beginPath(); yCtx.arc(sp.x, sp.y, sp.size * 2.5 * (0.5 + 0.5 * sp.life), 0, Math.PI * 2); yCtx.fill();
+          yCtx.globalAlpha = baseAlpha * 0.92; yCtx.fillStyle = sp.color;
+          yCtx.beginPath(); yCtx.arc(sp.x, sp.y, sp.size * (0.5 + 0.5 * sp.life), 0, Math.PI * 2); yCtx.fill();
+        }
+
+        const elapsed = ts - state.swirlStart;
+        const glowProgress = state.reducedMotion ? 1 : Math.max(0, Math.min(1, (elapsed - 650) / 1000));
+        if (glowProgress > 0) {
+          const accent = getComputedStyle(els.body).getPropertyValue('--accent').trim() || '#f3a69b';
+          const grad = yCtx.createRadialGradient(yearW / 2, yearH / 2 + 6, 12, yearW / 2, yearH / 2 + 6, yearW * 0.34);
+          grad.addColorStop(0, accent); grad.addColorStop(1, 'transparent');
+          yCtx.globalAlpha = 0.095 * glowProgress; yCtx.fillStyle = grad; yCtx.fillRect(0, 0, yearW, yearH);
+        }
+
+        for (let i = 0; i < yearParticles.length; i++) {
+          const p = yearParticles[i];
+          let x = p.tx, y = p.ty, alpha = 1;
+          if (!state.reducedMotion) {
+            const t = Math.max(0, Math.min(1, (elapsed - p.delay) / p.duration));
+            const ease = 1 - Math.pow(1 - t, 3);
+            const swirl = (1 - ease) * 42;
+            const spin = (1 - ease) * Math.PI * 1.15 * p.orbitDir;
+            x = p.sx + (p.tx - p.sx) * ease + Math.cos(spin + p.phase) * swirl;
+            y = p.sy + (p.ty - p.sy) * ease + Math.sin(spin + p.phase) * swirl * 0.48;
+            if (t >= 1) { x += Math.sin(ts * 0.0014 + p.phase) * 0.45; y += Math.cos(ts * 0.0012 + p.phase) * 0.45; }
+            alpha = t === 0 ? 0 : Math.min(1, 0.25 + ease * 0.75);
+          }
+          yCtx.globalAlpha = alpha * (0.62 + 0.38 * Math.sin(ts * p.twinkleSpeed + p.phase));
+          yCtx.fillStyle = p.color;
+          yCtx.beginPath(); yCtx.arc(x, y, p.size, 0, Math.PI * 2); yCtx.fill();
+        }
+        yCtx.globalAlpha = 1;
+        yearRaf = requestAnimationFrame(renderYearStage);
+      }
+
+      function startYearStage() {
+        skyRockets = []; skySparks = []; lastYearTs = 0;
+        buildYearParticles();
+        if (!yearRaf) yearRaf = requestAnimationFrame(renderYearStage);
+        setTimeout(spawnMiniSkyshot, 350);
+        setTimeout(spawnMiniSkyshot, 920);
+        setTimeout(spawnMiniSkyshot, 1480);
+        if (!state.reducedMotion) {
+          state.skyshotTimer = setInterval(() => {
+            if (state.view === 'surprise' && !document.hidden) {
+              spawnMiniSkyshot();
+              if (Math.random() < 0.45) setTimeout(spawnMiniSkyshot, 320);
+            }
+          }, 1650);
+        }
+      }
+
+      function applyTheme(themeKey) {
+        const safe = THEMES[themeKey] ? themeKey : 'love';
+        state.theme = safe; els.body.className = 'theme-' + safe;
+        document.querySelectorAll('.theme-card').forEach((card) => {
+          const active = card.dataset.theme === safe;
+          card.classList.toggle('active', active); card.setAttribute('aria-pressed', String(active));
+        });
+        const bPalette = THEMES[safe].bokeh;
+        bokeh.forEach((b) => { b.color = bPalette[Math.floor(Math.random() * bPalette.length)]; });
+      }
+
+      function clearRevealTimers() {
+        state.revealTimers.forEach((id) => clearTimeout(id)); state.revealTimers = [];
+        if (state.skyshotTimer) { clearInterval(state.skyshotTimer); state.skyshotTimer = null; }
+      }
+      function schedule(fn, ms) { state.revealTimers.push(setTimeout(fn, ms)); }
+
+      function switchView(nextView) {
+        clearRevealTimers(); state.view = nextView;
+        els.creatorView.classList.toggle('is-active', nextView === 'creator');
+        els.introView.classList.toggle('is-active', nextView === 'intro');
+        els.surpriseView.classList.toggle('is-active', nextView === 'surprise');
+        els.soundBtn.classList.toggle('is-visible', nextView !== 'creator');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showIntroView(data) {
+        state.data = { ...data }; applyTheme(data.theme);
+        [els.introLine1, els.introLine2, els.openSurpriseBtn, els.soundHint].forEach((el) => el.classList.remove('show-anim'));
+        els.openSurpriseBtn.classList.remove('is-pulsing');
+        els.introFrom.textContent = data.from.trim() || 'Yash';
+        switchView('intro');
+        schedule(() => els.introLine1.classList.add('show-anim'), 200);
+        schedule(() => els.introLine2.classList.add('show-anim'), 760);
+        schedule(() => els.openSurpriseBtn.classList.add('show-anim'), 1260);
+        schedule(() => { els.openSurpriseBtn.classList.add('is-pulsing'); els.soundHint.classList.add('show-anim'); }, 1720);
+      }
+
+      function showSurpriseView() {
+        const { to, from, msg, theme } = state.data;
+        applyTheme(theme);
+        [els.topBanner, els.greetingCard, els.dearTitle, els.fromSub, els.wishBody, els.extraordinaryFooter, els.bottomActions, els.createOwnBtn].forEach((el) => el.classList.remove('show-anim'));
+        els.dearTitle.textContent = `Dear ${toTitleCase(to || 'Friend') || 'Friend'},`;
+        els.fromDisplay.textContent = from.trim() || 'Yash';
+        els.wishBody.textContent = msg.trim() || DEFAULT_DATA.msg;
+        switchView('surprise');
+        startYearStage();
+        schedule(() => els.topBanner.classList.add('show-anim'), 220);
+        schedule(() => els.greetingCard.classList.add('show-anim'), 900);
+        schedule(() => els.dearTitle.classList.add('show-anim'), 1240);
+        schedule(() => els.fromSub.classList.add('show-anim'), 1560);
+        schedule(() => els.wishBody.classList.add('show-anim'), 1900);
+        schedule(() => els.extraordinaryFooter.classList.add('show-anim'), 2420);
+        schedule(() => els.bottomActions.classList.add('show-anim'), 2840);
+        schedule(() => els.createOwnBtn.classList.add('show-anim'), 3180);
+      }
+
+      function updateCharCount() {
+        const len = els.wishText.value.length;
+        els.charCount.textContent = `${len}/300`;
+        els.charCount.classList.toggle('is-near-limit', len >= 270);
+      }
+
+      els.wishText.addEventListener('input', () => { updateCharCount(); document.querySelectorAll('.preset-pill').forEach((p) => p.classList.remove('is-selected')); });
+      document.querySelectorAll('.preset-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          els.wishText.value = pill.dataset.preset; updateCharCount();
+          els.formError.classList.remove('is-visible');
+          document.querySelectorAll('.preset-pill').forEach((p) => p.classList.remove('is-selected'));
+          pill.classList.add('is-selected');
+        });
+      });
+      document.querySelectorAll('.theme-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          applyTheme(card.dataset.theme);
+          if (els.shareBox.classList.contains('is-visible')) {
+            state.data = { to: els.toName.value.trim() || DEFAULT_DATA.to, from: els.fromName.value.trim() || DEFAULT_DATA.from, msg: els.wishText.value.trim() || DEFAULT_DATA.msg, theme: state.theme };
+            els.shareLink.value = buildShareUrl(state.data);
+          }
+        });
+      });
+      els.creatorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const to = els.toName.value.trim(), from = els.fromName.value.trim(), msg = els.wishText.value.trim();
+        els.formError.classList.remove('is-visible');
+        if (!to) { els.formError.textContent = "Please enter the recipient's name."; els.formError.classList.add('is-visible'); els.toName.focus(); return; }
+        if (!msg) { els.formError.textContent = 'Please write a New Year message or pick one above.'; els.formError.classList.add('is-visible'); els.wishText.focus(); return; }
+        state.data = { to, from: from || 'Yash', msg, theme: state.theme };
+        els.shareLink.value = buildShareUrl(state.data);
+        els.shareBox.classList.add('is-visible');
+        showToast('Surprise link created ✨');
+      });
+      els.shareLink.addEventListener('click', () => els.shareLink.select());
+      els.copyBtn.addEventListener('click', async () => {
+        if (!els.shareLink.value) return;
+        try { await copyText(els.shareLink.value); showToast('Link copied'); els.copyBtn.textContent = 'Copied!'; setTimeout(() => { els.copyBtn.textContent = 'Copy link'; }, 1800); }
+        catch (err) { els.shareLink.select(); showToast('Select and copy the link above'); }
+      });
+      els.waBtn.addEventListener('click', () => {
+        if (!els.shareLink.value) return;
+        window.open('https://wa.me/?text=' + encodeURIComponent(`I made a personalised New Year 2027 surprise for you, ${state.data.to} ✨\n${els.shareLink.value}`), '_blank', 'noopener,noreferrer');
+      });
+      els.openFromShareBtn.addEventListener('click', () => showIntroView(state.data));
+      els.openSurpriseBtn.addEventListener('click', () => { audioManager.start(); showSurpriseView(); });
+      els.replayBtn.addEventListener('click', () => { audioManager.start(); showSurpriseView(); });
+      els.shareSurpriseBtn.addEventListener('click', async () => {
+        const url = buildShareUrl(state.data);
+        if (navigator.share) {
+          try { await navigator.share({ title: 'Personalised New Year 2027 Surprise', text: `A special New Year 2027 wish for ${state.data.to} ✨`, url }); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        try { await copyText(url); showToast('Surprise link copied!'); } catch (err) { showToast('Unable to copy link'); }
+      });
+      els.createOwnBtn.addEventListener('click', () => switchView('creator'));
+      els.soundBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        audioManager.setMuted(!state.soundEnabled);
+        updateSoundButton();
+        showToast(state.soundEnabled ? 'Sound on' : 'Sound muted');
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { resizeBg(); if (state.view === 'surprise') buildYearParticles(); }, 120); });
+
+      resizeBg();
+      requestAnimationFrame(drawBg);
+      updateCharCount();
+      updateSoundButton();
+      applyTheme('love');
+              const urlParams = new URLSearchParams(window.location.search);
+        const sParam = urlParams.get('s');
+        if (sParam) {
+          try {
+            let b64 = decodeURIComponent(sParam).replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const parsed = JSON.parse(decodeURIComponent(escape(atob(b64))));
+            if (parsed && (parsed.to || parsed.msg)) {
+              state.data = { ...DEFAULT_DATA, ...parsed };
+              showIntroView(state.data);
+            }
+          } catch (e) {}
+        }
+
+    })();
+  </script>
+</body>
+</html>
